@@ -79,6 +79,13 @@ function frequencyPillStyle(bucket: FrequencyBucket): string {
   }
 }
 
+const CRITICALITY_RANK: Record<DiscoveredObligationItem["criticality"], number> = {
+  Critical: 0,
+  High: 1,
+  Medium: 2,
+  Low: 3,
+};
+
 function criticalityPill(level: DiscoveredObligationItem["criticality"]): string {
   switch (level) {
     case "Critical":
@@ -198,18 +205,24 @@ export function ComplianceDiscoveryStep({
 
   const visible = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return merged.filter((o) => {
-      if (filterStatus !== "all" && o.applicabilityStatus !== filterStatus) return false;
-      if (filterFrequency !== "all" && o.freqBucket !== filterFrequency) return false;
-      if (filterFunction !== "all" && o.functionName !== filterFunction) return false;
-      if (q) {
-        const member = resolveAssignedMember(o);
-        const raci = raciMap.get(o.functionKey);
-        const hay = `${o.templateId} ${o.complianceName} ${o.actAndRule} ${o.functionName} ${o.frequency} ${o.freqBucket} ${o.isoStandard} ${member.name} ${member.roleTitle} ${raci?.responsibleRole || ""} ${raci?.accountableRole || ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
+    return merged
+      .filter((o) => {
+        if (filterStatus !== "all" && o.applicabilityStatus !== filterStatus) return false;
+        if (filterFrequency !== "all" && o.freqBucket !== filterFrequency) return false;
+        if (filterFunction !== "all" && o.functionName !== filterFunction) return false;
+        if (q) {
+          const member = resolveAssignedMember(o);
+          const raci = raciMap.get(o.functionKey);
+          const hay = `${o.templateId} ${o.complianceName} ${o.actAndRule} ${o.functionName} ${o.frequency} ${o.freqBucket} ${o.isoStandard} ${member.name} ${member.roleTitle} ${raci?.responsibleRole || ""} ${raci?.accountableRole || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort(
+        (a, b) =>
+          (CRITICALITY_RANK[a.criticality] ?? 3) - (CRITICALITY_RANK[b.criticality] ?? 3) ||
+          a.templateId.localeCompare(b.templateId)
+      );
   }, [merged, filterStatus, filterFrequency, filterFunction, searchQuery, raciMap, employees, keyPersons]);
 
   const groupedEntries = useMemo(() => {
