@@ -53,7 +53,7 @@ const CATEGORY_ICONS: Record<DataSourceCategoryKey, any> = {
 
 const MODULE_TO_STEP_KEY: Record<string, SetupStepKey> = {
   "Organization Configuration": "organization",
-  "Master Data Collection": "master-data",
+  "Master Data Configuration": "master-data",
   "Business Process Setup": "processes",
   "Roles & Responsibilities": "roles",
   "Key Persons & Ownership": "key-persons",
@@ -269,8 +269,8 @@ export function DataSourcesStatCards({
                   {overallSummary.connectedSources}/{overallSummary.totalSources} Live
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                  Nil Connected
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 tabular-nums">
+                  0 Connected
                 </span>
               )}
             </h2>
@@ -286,7 +286,7 @@ export function DataSourcesStatCards({
               ? "Loading..."
               : overallSummary.totalItems > 0
                 ? `${formatCompact(overallSummary.totalItems)} Live Records`
-                : "Nil Records"}
+                : "0 Records"}
           </span>
           <button
             type="button"
@@ -343,8 +343,8 @@ export function DataSourcesStatCards({
                     ...
                   </span>
                 ) : isNil ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
-                    Nil
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200 tabular-nums">
+                    0
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -360,9 +360,14 @@ export function DataSourcesStatCards({
                   {loading ? (
                     <span className="inline-block h-6 w-14 rounded-md bg-slate-100 animate-pulse" />
                   ) : isNil || totalRecords === 0 ? (
-                    <span className="text-2xl font-black text-slate-400 tracking-tight leading-none">
-                      Nil
-                    </span>
+                    <>
+                      <span className="text-2xl font-black text-slate-400 tracking-tight tabular-nums leading-none">
+                        0
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        {cat.unitLabel}
+                      </span>
+                    </>
                   ) : (
                     <>
                       <span className="text-2xl font-black text-[#0C1B3A] tracking-tight tabular-nums leading-none">
@@ -378,11 +383,11 @@ export function DataSourcesStatCards({
                   <span className="text-xs font-extrabold text-[#0C1B3A] truncate">
                     {cat.label}
                   </span>
-                  <span className="text-[10px] font-semibold text-slate-400 truncate">
+                  <span className="text-[10px] font-semibold text-slate-400 truncate tabular-nums">
                     {loading
                       ? "syncing"
                       : isNil
-                        ? "Nil"
+                        ? `0 ${cat.groupNoun}`
                         : `${items.length} ${cat.groupNoun}`}
                   </span>
                 </div>
@@ -525,7 +530,7 @@ export function DataSourcesStatCards({
                         : "bg-white text-slate-600 border border-slate-200 hover:border-[#2457D6] hover:text-[#102D78]"
                     }`}
                   >
-                    {cat.label} ({total === 0 ? "Nil" : formatCompact(total)})
+                    {cat.label} ({total === 0 ? "0" : formatCompact(total)})
                   </button>
                 );
               })}
@@ -539,7 +544,7 @@ export function DataSourcesStatCards({
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold tabular-nums">
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">
                     <Sparkles className="w-3 h-3 text-[#2457D6]" />
-                    {totalVol > 0 ? `${totalVol.toLocaleString("en-IN")} ${activeCategoryMeta.unitLabel}` : "Nil"}
+                    {totalVol > 0 ? `${totalVol.toLocaleString("en-IN")} ${activeCategoryMeta.unitLabel}` : `0 ${activeCategoryMeta.unitLabel}`}
                   </span>
                   {live > 0 && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700">
@@ -675,7 +680,7 @@ export function DataSourcesStatCards({
                 <Inbox className="w-5 h-5 text-slate-400" />
               </div>
               <div className="text-sm font-extrabold text-[#0C1B3A]">
-                Nil — No live {activeCategoryMeta.label} data found
+                0 — No live {activeCategoryMeta.label} data found
               </div>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
                 No records are currently synced for {activeCategoryMeta.shortTitle}. Click{" "}

@@ -193,7 +193,7 @@ export function MasterDataStep({
       {/* Header + Industry Sync Badge */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-black text-[#0C1B3A]">2. Master Data Collection</h2>
+          <h2 className="text-lg font-black text-[#0C1B3A]">2. Master Data Configuration</h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Configure operating {isHc ? "hospitals & clinical units" : isFactory ? "plants & factory units" : "offices & units"}, departments, employees &amp; designations, and statutory registrations.
           </p>

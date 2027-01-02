@@ -658,7 +658,7 @@ export function useOrganizationSetup() {
 
     return [
       { stepKey: "organization", stepTitle: "Organization Configuration", passed: m1Missing.length === 0, score: m1Score, maxScore: 20, summary: `${c.legalName || "Unnamed"} · ${c.state || "India"} · FY starts M${c.fyStartMonth}`, missingItems: m1Missing },
-      { stepKey: "master-data", stepTitle: "Master Data Collection", passed: m2Missing.length === 0, score: m2Score, maxScore: 20, summary: `${state.facilities.length} facilities · ${state.departments.length} depts · ${filledRegs}/${state.registrations.length} registrations`, missingItems: m2Missing },
+      { stepKey: "master-data", stepTitle: "Master Data Configuration", passed: m2Missing.length === 0, score: m2Score, maxScore: 20, summary: `${state.facilities.length} facilities · ${state.departments.length} depts · ${filledRegs}/${state.registrations.length} registrations`, missingItems: m2Missing },
       { stepKey: "processes", stepTitle: "Business Process Setup", passed: m3Missing.length === 0, score: m3Score, maxScore: 15, summary: `${activeProcs} of ${state.processes.length} operational triggers active`, missingItems: m3Missing },
       { stepKey: "roles", stepTitle: "Roles & Responsibilities", passed: m4Missing.length === 0, score: m4Score, maxScore: 15, summary: `${assignedRaci} functions mapped with RACI & approval gates`, missingItems: m4Missing },
       { stepKey: "key-persons", stepTitle: "Key Persons & Ownership", passed: m5Missing.length === 0, score: m5Score, maxScore: 15, summary: `${validPersons} statutory key person(s) configured`, missingItems: m5Missing },

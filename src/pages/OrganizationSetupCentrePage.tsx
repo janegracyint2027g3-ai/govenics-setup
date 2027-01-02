@@ -40,7 +40,7 @@ import {
 
 const SETUP_STEPS: Array<{ key: SetupStepKey; num: string; label: string; icon: any }> = [
   { key: "organization", num: "01", label: "Organization Configuration", icon: Building2 },
-  { key: "master-data", num: "02", label: "Master Data Collection", icon: Database },
+  { key: "master-data", num: "02", label: "Master Data Configuration", icon: Database },
   { key: "processes", num: "03", label: "Business Process Setup", icon: Sliders },
   { key: "roles", num: "04", label: "Roles & Responsibilities", icon: Users },
   { key: "key-persons", num: "05", label: "Key Persons & Ownership", icon: UserCheck },
